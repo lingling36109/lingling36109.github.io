@@ -1,0 +1,8 @@
+{{- /* Renders the compiler/flags/target line from a post's front matter.
+       Usage in a post: {{< toolchain >}} */ -}}
+{{- with .Page.Params.toolchain -}}
+<div class="toolchain" style="font-size:0.9em;padding:0.6em 0.9em;border-left:3px solid var(--border);background:var(--code-bg);margin:1em 0;">
+  <strong>Toolchain:</strong>
+  {{ delimit .compilers ", " }} · <code>{{ .flags }}</code> · {{ .target }}
+</div>
+{{- end -}}

@@ -1,0 +1,75 @@
+# The deploy workflow overrides baseURL with the real GitHub Pages URL at build time.
+baseURL = "https://lingling36109.github.io/"
+languageCode = "en-us"
+title = "That's Not What You Wrote"
+theme = "PaperMod"
+enableRobotsTXT = true
+enableEmoji = false
+
+[pagination]
+  pagerSize = 10
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]   # RSS feeds the aggregators; JSON powers search
+
+[services.rss]
+  limit = 20
+
+[markup]
+  [markup.highlight]
+    codeFences = true
+    guessSyntax = false
+    noClasses = false
+    lineNos = false
+  [markup.goldmark.renderer]
+    unsafe = true   # allows raw HTML in posts, e.g. side-by-side source/asm tables
+
+[params]
+  description = "Notes on what C++ compilers actually emit."
+  mainSections = ["posts"]
+  author = "Andrew Kim"
+  defaultTheme = "auto"
+  ShowReadingTime = true
+  ShowCodeCopyButtons = true
+  ShowPostNavLinks = true
+  ShowToc = true
+  TocOpen = false
+  ShowRssButtonInSectionTermList = true
+  ShowShareButtons = false
+  ShowBreadCrumbs = false
+
+  [params.homeInfoParams]
+    Title = "That's Not What You Wrote"
+    Content = """
+Notes on what C++ compilers actually emit, and why it often looks nothing like your source.
+Every post states its compiler, flags and target, and links to Compiler Explorer so you can check it yourself.
+"""
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/lingling36109"
+  [[params.socialIcons]]
+    name = "rss"
+    url = "index.xml"
+
+[menu]
+  [[menu.main]]
+    identifier = "posts"
+    name = "Posts"
+    url = "/posts/"
+    weight = 10
+  [[menu.main]]
+    identifier = "archives"
+    name = "Archive"
+    url = "/archives/"
+    weight = 20
+  [[menu.main]]
+    identifier = "search"
+    name = "Search"
+    url = "/search/"
+    weight = 30
+  [[menu.main]]
+    identifier = "about"
+    name = "About"
+    url = "/about/"
+    weight = 40

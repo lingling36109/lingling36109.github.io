@@ -1,0 +1,5 @@
+{{- /* Link to a Compiler Explorer short link.
+       Usage: {{< godbolt "https://godbolt.org/z/XXXXXXX" >}}  (optional 2nd arg: link text) */ -}}
+{{- $url := .Get 0 -}}
+{{- $text := .Get 1 | default "View on Compiler Explorer ↗" -}}
+<p style="text-align:right;font-size:0.9em;margin-top:-0.5em;"><a href="{{ $url }}" target="_blank" rel="noopener">{{ $text }}</a></p>
